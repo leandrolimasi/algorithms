@@ -51,13 +51,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class TimeConversion {
 
-  /*
-   * Complete the timeConversion function below.
-   */
   public String convert(String s) {
-    /*
-     * Write your code here.
-     */
+    // Step 1: split "hh:mm:ssAM/PM" into its three colon-separated parts; the
+    // AM/PM suffix is tacked onto the end of the seconds field.
     String tArr[] = s.split(":");
     String AmPm = tArr[2].substring(2, 4);
     int hh, mm, ss;
@@ -65,6 +61,8 @@ public class TimeConversion {
     mm = Integer.parseInt(tArr[1]);
     ss = Integer.parseInt(tArr[2].substring(0, 2));
 
+    // Step 2: hour 12 is the only non-linear case - midnight (12AM) becomes 0,
+    // while noon (12PM) stays 12; every other PM hour just gets +12.
     String checkPM = "PM", checkAM = "AM";
     int h = hh;
     if (AmPm.equals(checkAM) && hh == 12) {
@@ -73,6 +71,7 @@ public class TimeConversion {
       h += 12;
     }
 
+    // Step 3: reformat as zero-padded 24-hour HH:mm:ss.
     return String.format("%02d:%02d:%02d", h, mm, ss);
   }
 }

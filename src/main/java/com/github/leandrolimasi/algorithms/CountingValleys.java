@@ -75,18 +75,21 @@ with s.charAt(i) instead would make this a true O(1)-extra-space solution.
 @Component
 public class CountingValleys {
 
-  // Complete the countingValleys function below.
   public int countingValleys(int n, String s) {
 
     int valleys = 0;
     int level = 0;
     for (char c : s.toCharArray()) {
+      // Step 1: track altitude as a single running counter - up for 'U', down
+      // for 'D'.
       if (c == 'U') {
         ++level;
       } else if (c == 'D') {
         --level;
       }
 
+      // Step 2: a 'U' step that brings the level back to exactly sea level (0)
+      // means a valley has just been completed.
       if (level == 0 && c == 'U') {
         ++valleys;
       }

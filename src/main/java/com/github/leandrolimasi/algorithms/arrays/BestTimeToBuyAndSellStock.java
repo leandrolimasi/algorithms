@@ -39,9 +39,13 @@ public class BestTimeToBuyAndSellStock {
     int maxProfit = 0;
 
     for (int price : prices) {
+      // Step 1: a new low becomes the best possible buy price for future days;
+      // there's nothing to sell yet against a price that's only just been seen.
       if (price < minPriceSoFar) {
         minPriceSoFar = price;
       } else if (price - minPriceSoFar > maxProfit) {
+        // Step 2: otherwise treat today as a candidate sell day against the
+        // lowest price seen so far, keeping the best profit found.
         maxProfit = price - minPriceSoFar;
       }
     }

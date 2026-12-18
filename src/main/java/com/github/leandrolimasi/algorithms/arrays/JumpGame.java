@@ -34,12 +34,17 @@ package com.github.leandrolimasi.algorithms.arrays;
 public class JumpGame {
 
   public boolean canJump(int[] nums) {
+    // Step 1: farthest is the farthest index reachable so far; index 0 starts
+    // out trivially reachable.
     int farthest = 0;
 
     for (int i = 0; i < nums.length; i++) {
+      // Step 2: if the current index is beyond everything reached so far, there's
+      // no way to even stand here, so the end is unreachable.
       if (i > farthest) {
         return false;
       }
+      // Step 3: extend the frontier using this index's own best possible jump.
       farthest = Math.max(farthest, i + nums[i]);
     }
 

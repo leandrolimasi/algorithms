@@ -36,10 +36,13 @@ package com.github.leandrolimasi.algorithms.arrays;
 public class RemoveElement {
 
   public int removeElement(int[] nums, int val) {
+    // Step 1: k is the write pointer - it only advances when something survives.
     int k = 0;
 
+    // Step 2: read every element once; elements equal to val are skipped entirely.
     for (int num : nums) {
       if (num != val) {
+        // Step 3: compact a surviving element into the next free front slot.
         nums[k] = num;
         k++;
       }

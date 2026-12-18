@@ -40,8 +40,13 @@ public class RemoveDuplicatesFromSortedArrayII {
   public int removeDuplicates(int[] nums) {
     int k = 0;
 
+    // Step 1: allow up to two copies of each value by comparing against the value
+    // written two slots back instead of one; k < 2 means there's no third-copy
+    // conflict possible yet, so the first two elements are always kept.
     for (int i = 0; i < nums.length; i++) {
       if (k < 2 || nums[i] != nums[k - 2]) {
+        // Step 2: keep this element - it's either one of the first two writes, or
+        // it doesn't already have two copies sitting at the end of the output.
         nums[k] = nums[i];
         k++;
       }

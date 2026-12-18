@@ -45,12 +45,16 @@ public class DeleteNodesGreaterThanX {
    */
 
   public SinglyLinkedListNode removeNodes(SinglyLinkedListNode listHead, int x) {
-    // Write your code here
+    // Step 1: n defaults to an empty node and is only meant to hold the head's
+    // own data if the list is non-null - there's no prev pointer here.
     SinglyLinkedListNode n = SinglyLinkedListNode.builder().build();
     if (listHead == null) {
       return n;
     }
     n.data = listHead.data;
+    // Step 2: walk the list, but stop at the *first* node whose data > x: that
+    // node is unlinked by skipping it, and the loop breaks immediately instead
+    // of continuing to check the rest of the list for further qualifying nodes.
     while (listHead.next != null) {
       if (listHead.data > x) {
         n = listHead.next;
@@ -59,6 +63,8 @@ public class DeleteNodesGreaterThanX {
       }
       listHead = listHead.next;
     }
+    // Step 3: if no node ever exceeded x, n still just holds the original
+    // head's data from Step 1 - the rest of the list past it is never returned.
     return n;
   }
 }

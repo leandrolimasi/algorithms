@@ -37,6 +37,8 @@ public class ConcatenationOfArray {
     int n = nums.length;
     int[] ans = new int[2 * n];
 
+    // Step 1: write each element into both its first-copy slot (i) and its
+    // second-copy slot (i + n) in the same iteration.
     for (int i = 0; i < n; i++) {
       ans[i] = nums[i];
       ans[i + n] = nums[i];

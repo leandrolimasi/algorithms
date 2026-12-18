@@ -36,7 +36,11 @@ public class BestTimeToBuyAndSellStockII {
   public int maxProfit(int[] prices) {
     int maxProfit = 0;
 
+    // Step 1: start at i = 1 so every day can be compared to the one right
+    // before it; day 0 has no previous day to form a gain with.
     for (int i = 1; i < prices.length; i++) {
+      // Step 2: any day-over-day rise is captured as its own one-day transaction;
+      // falling or flat days contribute nothing (never a forced loss).
       if (prices[i] > prices[i - 1]) {
         maxProfit += prices[i] - prices[i - 1];
       }

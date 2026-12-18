@@ -41,6 +41,8 @@ public class CountNodesEqualToAverageOfSubtree {
   private int matchCount;
 
   public int averageOfSubtree(TreeNode root) {
+    // Step 1: reset the running match counter, then let the postorder helper
+    // walk the whole tree and increment it along the way.
     matchCount = 0;
     sumAndCount(root);
     return matchCount;
@@ -51,16 +53,22 @@ public class CountNodesEqualToAverageOfSubtree {
    * {@link #matchCount} whenever {@code node}'s own value equals its subtree's average.
    */
   private int[] sumAndCount(TreeNode node) {
+    // Step 1: an empty subtree contributes nothing to its parent's sum/count.
     if (node == null) {
       return new int[] {0, 0};
     }
 
+    // Step 2: visit both children first (postorder) to get their already-
+    // computed subtree sum/count.
     int[] left = sumAndCount(node.left);
     int[] right = sumAndCount(node.right);
 
+    // Step 3: combine the children's totals with this node's own value.
     int sum = left[0] + right[0] + node.val;
     int count = left[1] + right[1] + 1;
 
+    // Step 4: integer division truncates toward zero, matching the problem's
+    // "rounded down" rule since every sum here is non-negative.
     if (sum / count == node.val) {
       matchCount++;
     }

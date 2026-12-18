@@ -37,7 +37,11 @@ public class ShuffleTheArray {
   public int[] shuffle(int[] nums, int n) {
     int[] result = new int[2 * n];
 
+    // Step 1: walk only the first half of nums - nums[i] is the i-th x value,
+    // nums[i + n] is its paired y value, both already fixed by the input layout.
     for (int i = 0; i < n; i++) {
+      // Step 2: each pair consumes two slots in the interleaved output, so the
+      // pair's destination is 2*i (x) and 2*i + 1 (y).
       result[2 * i] = nums[i];
       result[2 * i + 1] = nums[i + n];
     }

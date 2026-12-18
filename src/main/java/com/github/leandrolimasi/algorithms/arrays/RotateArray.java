@@ -39,14 +39,22 @@ public class RotateArray {
 
   public void rotate(int[] nums, int k) {
     int n = nums.length;
+    // Step 1: a full lap of length n is a no-op, so only k % n actually matters.
     k %= n;
 
+    // Step 2: reverse the whole array - every element is now n-1 positions away
+    // from its target relative order, but both segments are internally flipped.
     reverse(nums, 0, n - 1);
+    // Step 3: reverse the first k elements (the wrapped-around tail) to undo
+    // their internal flip.
     reverse(nums, 0, k - 1);
+    // Step 4: reverse the remaining n - k elements (the shifted head) to undo
+    // their internal flip, leaving only the rotation itself.
     reverse(nums, k, n - 1);
   }
 
   private void reverse(int[] nums, int start, int end) {
+    // Step 1: swap elements inward from both ends until the pointers meet or cross.
     while (start < end) {
       int temp = nums[start];
       nums[start] = nums[end];

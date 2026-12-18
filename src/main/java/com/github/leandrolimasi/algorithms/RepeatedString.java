@@ -65,9 +65,9 @@ package com.github.leandrolimasi.algorithms;
  */
 public class RepeatedString {
 
-  // Complete the repeatedString function below.
   public long repeatedString(String s, long n) {
 
+    // Step 1: count 'a's in a single copy of s.
     long count = 0;
 
     for (int i = 0; i < s.length(); i++) {
@@ -76,11 +76,16 @@ public class RepeatedString {
       }
     }
 
+    // Step 2: n splits into full copies of s (div) plus a leftover partial
+    // copy (reminder) that must be counted directly.
     long div = n / s.length();
     long reminder = n % s.length();
 
+    // Step 3: one period's count scales linearly with the number of full periods.
     count = div * count;
 
+    // Step 4: separately count 'a's in just the first `reminder` characters of
+    // s to cover the leftover partial period.
     for (int i = 0; i < reminder; i++) {
       if (s.charAt(i) == 'a') {
         count++;

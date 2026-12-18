@@ -35,10 +35,13 @@ public class SetMismatch {
     int n = nums.length;
     int[] counts = new int[n + 1];
 
+    // Step 1: tally how many times each value in 1..n actually appears.
     for (int num : nums) {
       counts[num]++;
     }
 
+    // Step 2: in an uncorrupted set every count would be 1 - a count of 2 marks
+    // the duplicate, a count of 0 marks the value that got overwritten.
     int duplicate = -1;
     int missing = -1;
     for (int value = 1; value <= n; value++) {

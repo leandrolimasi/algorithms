@@ -59,9 +59,12 @@ public class KingdomArmory {
    */
 
     public static List<Integer> arrangeEquipments(List<Integer> equipments) {
+        // Step 1: generate every permutation of the input list.
         List<List<Integer>> arrangeEquipmentsMap = generatePerm(new LinkedList<>(equipments));
         Map<String, Double> map = new TreeMap<>();
 
+        // Step 2: score each permutation and key it by its comma-joined values;
+        // a TreeMap sorts those keys lexicographically for free.
         arrangeEquipmentsMap.forEach(
                 e -> {
                     map.put(
@@ -71,24 +74,33 @@ public class KingdomArmory {
                             calcBeauty(e));
                 });
 
+        // Step 3: sort entries by beauty descending; the first entry is the max
+        // beauty, and since keys are already lexicographically ordered, ties
+        // resolve to the lexicographically smallest permutation automatically.
         Map.Entry<String, Double> result  = map.entrySet()
                 .stream()
                 .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
                 .findFirst().get();
 
+        // Step 4: parse the winning key back into an integer list to return.
         int[] ints = Arrays.stream(result.getKey().split(",")).mapToInt(Integer::parseInt).toArray();
         return Arrays.stream(ints).boxed().collect(Collectors.toList());
     }
 
     public static List<List<Integer>> generatePerm(List<Integer> original) {
+        // Step 1: base case - permuting an empty list yields one permutation,
+        // the empty one.
         if (original.size() == 0) {
             List<List<Integer>> result = new ArrayList<>();
             result.add(new ArrayList<>());
             return result;
         }
+        // Step 2: pull out the first element and recursively permute the rest.
         Integer firstElement = original.remove(0);
         List<List<Integer>> returnValue = new ArrayList<>();
         List<List<Integer>> permutations = generatePerm(original);
+        // Step 3: insert firstElement into every possible position of every
+        // smaller permutation, producing all permutations of the full list.
         for (List<Integer> smallerPermutated : permutations) {
             for (int index=0; index <= smallerPermutated.size(); index++) {
                 List<Integer> temp = new ArrayList<>(smallerPermutated);
@@ -102,6 +114,9 @@ public class KingdomArmory {
     public static Double calcBeauty(List<Integer> equipments) {
         BigDecimal beauty = BigDecimal.ZERO.setScale(2);
 
+        // Step 1: apply the alternating formula by position parity: add the
+        // first element, divide by every later even-index element, multiply by
+        // every odd-index element.
         for (int i = 0; i < equipments.size(); i++) {
             if (i == 0) {
                 beauty = beauty.add(BigDecimal.valueOf(equipments.get(i)));

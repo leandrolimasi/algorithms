@@ -40,14 +40,16 @@ package com.github.leandrolimasi.algorithms;
  */
 public class CloudGame {
 
-  // Complete the jumpingOnClouds function below.
   public int jumpingOnClouds(int[] c) {
     int count = 0;
     int i = 0;
     while (i < c.length - 1) {
+      // Step 1: prefer the +2 jump whenever it's in bounds and lands on a safe
+      // cloud - greedy, since a longer jump now never makes the rest worse.
       if (i + 2 < c.length && c[i + 2] != 1) {
         i = i + 2;
       } else {
+        // Step 2: otherwise fall back to the smaller +1 jump.
         i++;
       }
       count++;

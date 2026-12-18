@@ -43,6 +43,7 @@ public class TwoStrings {
    *  2. STRING_ARRAY b
    */
   public boolean[] commonSubstring(List<String> a, List<String> b) {
+    // Step 1: check each paired-up (a[i], b[i]) independently.
     boolean[] result = new boolean[a.size()];
     for (int i = 0; i < a.size(); i++) {
       String strA = a.get(i);
@@ -53,8 +54,12 @@ public class TwoStrings {
   }
 
   private boolean checkContainsString(String strA, String strB) {
+    // Step 1: for each character of strA, scan all of strB looking for it -
+    // this nested scan is the brute-force part; a hash set of strA's
+    // characters would turn the per-pair cost from O(n*m) into O(n+m).
     boolean contains = false;
     for (int j = 0; j < strA.length(); j++) {
+      // Step 2: stop as soon as any shared character is found.
       if (strB.indexOf(strA.charAt(j)) > -1) {
         contains = true;
         break;

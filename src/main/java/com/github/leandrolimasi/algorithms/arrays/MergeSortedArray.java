@@ -41,11 +41,16 @@ package com.github.leandrolimasi.algorithms.arrays;
 public class MergeSortedArray {
 
   public void merge(int[] nums1, int m, int[] nums2, int n) {
+    // Step 1: start all three pointers at the last valid index of their own range.
     int i = m - 1;
     int j = n - 1;
     int writeIndex = m + n - 1;
 
+    // Step 2: fill nums1 from the back; stop once nums2 is exhausted, since any
+    // remaining nums1 elements are already in their correct final position.
     while (j >= 0) {
+      // Step 3: write whichever candidate is larger into the current write slot,
+      // then advance that candidate's own pointer along with writeIndex.
       if (i >= 0 && nums1[i] > nums2[j]) {
         nums1[writeIndex--] = nums1[i--];
       } else {

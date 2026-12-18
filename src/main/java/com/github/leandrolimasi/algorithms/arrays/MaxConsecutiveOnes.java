@@ -35,10 +35,13 @@ public class MaxConsecutiveOnes {
     int maxCount = 0;
 
     for (int num : nums) {
+      // Step 1: a 1 extends the run currently being walked through, and may set
+      // a new best-so-far.
       if (num == 1) {
         currentCount++;
         maxCount = Math.max(maxCount, currentCount);
       } else {
+        // Step 2: a 0 breaks the run completely - reset it, but maxCount survives.
         currentCount = 0;
       }
     }

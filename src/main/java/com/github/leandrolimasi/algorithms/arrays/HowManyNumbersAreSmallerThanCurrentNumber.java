@@ -44,14 +44,19 @@ public class HowManyNumbersAreSmallerThanCurrentNumber {
   public int[] smallerNumbersThanCurrent(int[] nums) {
     int[] counts = new int[101];
 
+    // Step 1: tally how many times each value 0..100 occurs in nums.
     for (int num : nums) {
       counts[num]++;
     }
 
+    // Step 2: fold the tallies into running totals, so counts[v] now means
+    // "how many elements of nums are <= v".
     for (int value = 1; value <= 100; value++) {
       counts[value] += counts[value - 1];
     }
 
+    // Step 3: "strictly smaller than value" is "<= value - 1"; 0 has no
+    // possible smaller value, so its answer is always 0.
     int[] result = new int[nums.length];
     for (int i = 0; i < nums.length; i++) {
       result[i] = nums[i] == 0 ? 0 : counts[nums[i] - 1];

@@ -47,13 +47,19 @@ public class HIndex {
     int n = citations.length;
     int[] buckets = new int[n + 1];
 
+    // Step 1: tally each paper into its citation-count bucket, clamping any
+    // citation count >= n into bucket n since h can never exceed n anyway.
     for (int citation : citations) {
       buckets[Math.min(citation, n)]++;
     }
 
+    // Step 2: scan candidate h values from n down to 0, accumulating how many
+    // papers have at least h citations as h shrinks.
     int count = 0;
     for (int h = n; h >= 0; h--) {
+      // Step 3: a paper with exactly h citations also counts toward "at least h".
       count += buckets[h];
+      // Step 4: the first (largest) h with enough qualifying papers is the answer.
       if (count >= h) {
         return h;
       }

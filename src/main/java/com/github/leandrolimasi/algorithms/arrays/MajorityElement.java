@@ -40,12 +40,16 @@ public class MajorityElement {
     int count = 0;
 
     for (int num : nums) {
+      // Step 1: once the running vote count drops to 0, adopt the current number
+      // as the new candidate and restart the count at 1.
       if (count == 0) {
         candidate = num;
         count = 1;
       } else if (num == candidate) {
+        // Step 2: a matching number adds a vote for the current candidate.
         count++;
       } else {
+        // Step 3: a different number cancels out ("pairs off with") one vote.
         count--;
       }
     }

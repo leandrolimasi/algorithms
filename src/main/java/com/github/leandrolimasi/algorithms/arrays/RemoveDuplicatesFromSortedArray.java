@@ -38,11 +38,15 @@ package com.github.leandrolimasi.algorithms.arrays;
 public class RemoveDuplicatesFromSortedArray {
 
   public int removeDuplicates(int[] nums) {
+    // Step 1: an empty array has no unique elements at all.
     if (nums.length == 0) {
       return 0;
     }
 
+    // Step 2: the first element is always kept, so the write pointer starts at 1.
     int k = 1;
+    // Step 3: compare each candidate against the last value actually written -
+    // sortedness guarantees that's enough to spot every duplicate.
     for (int i = 1; i < nums.length; i++) {
       if (nums[i] != nums[k - 1]) {
         nums[k] = nums[i];

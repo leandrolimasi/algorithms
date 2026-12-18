@@ -61,10 +61,13 @@ package com.github.leandrolimasi.algorithms.arrays;
  */
 public class LeftRotation {
 
-  // Complete the rotLeft function below.
   int[] rotLeft(int[] a, int d) {
+    // Step 1: reduce d modulo the array length up front, so d >= a.length
+    // needs no special case.
     int n = d % a.length;
     int[] ret = new int[a.length];
+    // Step 2: for every output position i, the source index is (i + n) wrapped
+    // around via modulo - a single-pass index remapping, no shifting needed.
     for (int i = 0; i < a.length; ++i) {
       ret[i] = a[(i + n) % a.length];
     }

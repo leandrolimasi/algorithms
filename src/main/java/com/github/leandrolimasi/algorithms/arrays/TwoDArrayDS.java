@@ -80,12 +80,16 @@ package com.github.leandrolimasi.algorithms.arrays;
  */
 public class TwoDArrayDS {
 
-  // Complete the hourglassSum function below.
   int hourglassSum(int[][] arr) {
 
+    // Step 1: start the running max at MIN_VALUE so an all-negative grid is
+    // still handled correctly (0 would wrongly win otherwise).
     int sum = Integer.MIN_VALUE;
+    // Step 2: slide the hourglass's top-left anchor over every valid position.
     for (int i = 0; i < arr.length - 2; i++) {
       for (int j = 0; j < arr.length - 2; j++) {
+        // Step 3: sum the hourglass's 7 fixed offsets - top row of 3, middle
+        // cell, bottom row of 3 - for this anchor.
         int calc =
             arr[i][j]
                 + arr[i][j + 1]

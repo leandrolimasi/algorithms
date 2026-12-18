@@ -46,9 +46,15 @@ public class JumpGameII {
     int currentEnd = 0;
     int farthest = 0;
 
+    // Step 1: stop before the last index - once it's in view there's nothing
+    // left to decide.
     for (int i = 0; i < nums.length - 1; i++) {
+      // Step 2: extend the farthest index reachable with one more jump from
+      // anywhere inside the current frontier.
       farthest = Math.max(farthest, i + nums[i]);
 
+      // Step 3: once every index in the current frontier has been scanned,
+      // reaching anything beyond it costs one more jump.
       if (i == currentEnd) {
         jumps++;
         currentEnd = farthest;
